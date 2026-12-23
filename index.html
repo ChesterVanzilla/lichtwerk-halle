@@ -239,7 +239,7 @@
 
     .hero-side {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
 
@@ -253,12 +253,7 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
     }
 
-    .feature-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.08));
-    }
+    .feature-card::after { display: none; }
 
     .feature-top {
       position: absolute;
@@ -266,7 +261,10 @@
       left: 18px;
       z-index: 2;
       font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      background: rgba(255, 249, 242, 0.88);
+      padding: 8px 12px;
+      border-radius: 999px;
       font-weight: 600;
     }
 
@@ -608,6 +606,14 @@
         font-size: 1.2rem;
       }
     }
+    .extra-link { margin-top: 15px; font-size: .96rem; font-weight: 650; }
+    .extra-link a { text-decoration: underline; text-underline-offset: .22em; }
+    .kennzeichen { background-size: contain; background-repeat: no-repeat; background-color: #e9dfd1; }
+    .auftrag-grid { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 20px auto 24px; max-width: 930px; text-align: left; }
+    .auftrag-grid li { border-top: 1px solid rgba(139,107,74,.32); padding-top: 12px; }
+    .auftrag-grid h3 { font-size: 1.03rem; }
+    .contact-box .auftrag-grid p { margin: 6px 0 0; font-size: .95rem; }
+    @media (max-width: 980px) { .auftrag-grid { grid-template-columns: 1fr; gap: 13px; } }
   </style>
 </head>
 
@@ -652,103 +658,38 @@
         </div>
 
         <div class="hero-side">
-          <div class="feature-card" style="background-image: url('bilder/hero-1.jpg');">
-            <div class="feature-top">Holz & Acryl</div>
-            <div class="feature-bottom">
-              <a href="inspirationen.html" class="feature-link">Zu den Inspirationen</a>
-            </div>
-          </div>
-
-          <div class="feature-card" style="background-image: url('bilder/hero-2.jpg');">
-            <div class="feature-top">Individuelle Ideen</div>
-            <div class="feature-bottom">
-              <a href="sonderanfertigungen.html" class="feature-link">Mehr erfahren</a>
-            </div>
+          <div class="feature-card" role="img" aria-label="Trabant-Silhouette auf einem Holzsockel" style="background-image: url('bilder/startseite-aufsteller.jpg');">
+            <div class="feature-top">Holz- &amp; Acrylaufsteller</div>
           </div>
         </div>
       </section>
 
       <section id="leistungen">
-        <h2 class="section-title">Was LichtWerk anbietet</h2>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3>Lasergravur</h3>
-            <p>Präzise Gravuren auf Holz, Acryl und weiteren Materialien – für Namen, Motive, Logos oder persönliche Botschaften.</p>
-          </div>
-
-          <div class="card">
-            <h3>Lasercut</h3>
-            <p>Saubere Zuschnitte für Anhänger, Schilder, Aufsteller und dekorative Elemente in verschiedenen Formen und Größen.</p>
-          </div>
-
-          <div class="card">
-            <h3>Individuelle Umsetzung</h3>
-            <p>Von kleinen Einzelstücken bis zu besonderen Wunschprojekten können viele Ideen nach Absprache umgesetzt werden.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="inspirationen-vorschau">
-        <h2 class="section-title">Inspirationen</h2>
-        <p class="section-text">
-          In der Inspirations-Übersicht findest du verschiedene Arbeiten und Einblicke
-          aus unterschiedlichen Bereichen.
-        </p>
-
-        <div class="grid-4">
-          <a href="inspirationen.html#holz" class="card category-card">
-            <div class="category-image" style="background-image: linear-gradient(rgba(20,15,10,0.16), rgba(20,15,10,0.28)), url('bilder/beispiel-holz.jpg');"></div>
+        <h2 class="section-title">Einblicke in meine Arbeiten</h2>
+        <div class="grid-3" id="inspirationen-vorschau">
+          <article class="card category-card">
+            <div class="category-image" role="img" aria-label="Gravierter Holzanhänger mit Porträt" style="background-image: url('bilder/startseite-anhaenger.jpg');"></div>
             <div class="category-content">
-              <h3>Holz</h3>
-              <p>Natürliche Optik, warme Wirkung und ideal für Gravuren und dekorative Ideen.</p>
-              <span class="tag">Inspiration ansehen</span>
+              <h3>Anhänger &amp; Magnete</h3>
+              <p>Dein Motiv in Holz oder Acryl, als Einzelstück oder in kleiner Serie.</p>
             </div>
-          </a>
-
-          <a href="inspirationen.html#acryl" class="card category-card">
-            <div class="category-image" style="background-image: linear-gradient(rgba(20,15,10,0.16), rgba(20,15,10,0.28)), url('bilder/beispiel-acryl.jpg');"></div>
+          </article>
+          <article class="card category-card">
+            <div class="category-image kennzeichen" role="img" aria-label="Individuell gestaltetes Schild mit dem Schriftzug BLN 030" style="background-image: url('bilder/startseite-showkennzeichen.jpg');"></div>
             <div class="category-content">
-              <h3>Acryl</h3>
-              <p>Klare, moderne Optik für saubere Formen, Schilder und individuelle Akzente.</p>
-              <span class="tag">Inspiration ansehen</span>
+              <h3>Showkennzeichen</h3>
+              <p>Individuelle Deko-Schilder für Fahrzeugtreffen und Präsentationen.</p>
             </div>
-          </a>
-
-          <a href="inspirationen.html#weitere-materialien" class="card category-card">
-            <div class="category-image" style="background-image: linear-gradient(rgba(20,15,10,0.16), rgba(20,15,10,0.28)), url('bilder/beispiel-materialien.jpg');"></div>
+          </article>
+          <article class="card category-card">
+            <div class="category-image" role="img" aria-label="Trabant-Silhouette auf einem Holzsockel" style="background-image: url('bilder/startseite-aufsteller.jpg');"></div>
             <div class="category-content">
-              <h3>Weitere Materialien</h3>
-              <p>Je nach Projekt sind auch weitere Werkstoffe und Kombinationen möglich.</p>
-              <span class="tag">Inspiration ansehen</span>
+              <h3>Holz- &amp; Acrylaufsteller</h3>
+              <p>Freistehende Motive und Schriftzüge für Regal, Vitrine oder Stand.</p>
             </div>
-          </a>
-
-          <a href="inspirationen.html#simson" class="card category-card">
-            <div class="category-image" style="background-image: linear-gradient(rgba(20,15,10,0.16), rgba(20,15,10,0.28)), url('bilder/beispiel-simson.jpg');"></div>
-            <div class="category-content">
-              <h3>Simson</h3>
-              <p>Von einfachen Motiven mit Simson-Bezug über individuelle Sichtfenster und Showkennzeichen bis hin zu Sonderanfertigungen.</p>
-              <span class="tag">Inspiration ansehen</span>
-            </div>
-          </a>
+          </article>
         </div>
-      </section>
-
-      <section id="sonderanfertigungen-vorschau">
-        <h2 class="section-title">Sonderanfertigungen</h2>
-        <p class="section-text">
-          Du hast eine eigene Idee oder suchst ein ganz besonderes Stück? Gerade persönliche
-          Wunschprojekte und individuelle Einzelanfertigungen sind bei mir möglich.
-        </p>
-
-        <div class="about-grid">
-          
-        </div>
-
-        <div class="hero-buttons" style="margin-top: 20px;">
-          <a href="sonderanfertigungen.html" class="btn btn-primary">Zu Sonderanfertigungen</a>
-        </div>
+        <p class="extra-link"><a href="inspirationen.html">Mehr bisherige Arbeiten ansehen</a></p>
       </section>
 
       <section id="materialien-vorschau">
@@ -780,17 +721,17 @@
         </div>
       </section>
 
-      <section id="kontakt">
-        <div class="card contact-box">
-          <h2 class="section-title">Kontakt</h2>
-          <p>
-            Du möchtest etwas anfragen oder ein individuelles Produkt bestellen?
-            Schreib mir einfach über Instagram oder per E-Mail.
-          </p>
-
+      <section id="sonderanfertigungen-vorschau">
+        <div id="kontakt" class="card contact-box">
+          <h2 class="section-title">So läuft deine Anfrage ab</h2>
+          <ol class="auftrag-grid">
+            <li><h3>1. Idee schicken</h3><p>Ein Foto, eine Skizze oder ein paar Sätze reichen. Größe und Stückzahl, wenn du sie schon weißt.</p></li>
+            <li><h3>2. Details abstimmen</h3><p>Wir klären Material, Ausführung und Preis, bevor du dich entscheidest.</p></li>
+            <li><h3>3. Fertigen lassen</h3><p>Nach deiner Freigabe fertige ich dein Einzelstück oder deine Kleinserie.</p></li>
+          </ol>
           <div class="hero-buttons" style="justify-content: center;">
-            <a href="https://instagram.com/lichtwerk.halle" target="_blank" class="btn btn-primary">Instagram</a>
-            <a href="mailto:halle.lichtwerk@gmail.com?subject=Anfrage%20%C3%BCber%20LichtWerk" class="btn btn-secondary">E-Mail schreiben</a>
+            <a href="mailto:halle.lichtwerk@gmail.com?subject=Anfrage%20%C3%BCber%20LichtWerk" class="btn btn-primary">E-Mail schreiben</a>
+            <a href="https://instagram.com/lichtwerk.halle" target="_blank" rel="noopener" class="btn btn-secondary">Auf Instagram schreiben</a>
           </div>
         </div>
       </section>
