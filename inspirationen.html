@@ -254,30 +254,6 @@
       border: 1px solid rgba(70, 55, 40, 0.14);
     }
 
-    .hero-image {
-      min-height: 420px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
-      background:
-        linear-gradient(to top, rgba(0,0,0,0.38), rgba(0,0,0,0.08)),
-        url("bilder/beispiele-hero.jpg") center center / cover no-repeat;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-    }
-
-    .hero-image-label {
-      position: absolute;
-      left: 18px;
-      bottom: 18px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 10px 16px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.22);
-      backdrop-filter: blur(8px);
-    }
 
     section {
       margin-top: 28px;
@@ -511,9 +487,6 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-image {
-        min-height: 240px;
-      }
 
       .page-title {
         font-size: clamp(2rem, 8vw, 3rem);
@@ -567,6 +540,111 @@
 }
 
     }
+  
+    /* Kompakter Einstieg ohne separates Titelbild */
+    .nav { margin-bottom: 32px; }
+    .hero-subpage { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 24px; }
+    .hero-text { padding: 24px 28px; }
+    .page-intro { max-width: 900px; margin-bottom: 16px; }
+    .category-nav { margin-top: 0; }
+
+    /* Galerie-Vergrößerung */
+    .gallery-open {
+      display: block;
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .gallery-open:focus-visible { outline: 3px solid #8b6b4a; outline-offset: -4px; }
+    .gallery-open::after {
+      content: "+";
+      display: grid;
+      place-items: center;
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,249,242,.92);
+      color: var(--accent);
+      font: 500 24px/1 "Montserrat", sans-serif;
+      box-shadow: 0 2px 8px rgba(0,0,0,.14);
+    }
+    body.lightbox-open { overflow: hidden; }
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(94vw, 1100px);
+      max-width: 94vw;
+      max-height: 94vh;
+      max-height: 94dvh;
+      padding: 0;
+      color: var(--text);
+      background: #f8f3ec;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 22px;
+      box-shadow: 0 18px 70px rgba(0,0,0,.35);
+      overflow: auto;
+    }
+    .gallery-lightbox::backdrop { background: rgba(25,20,16,.82); backdrop-filter: blur(5px); }
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+    }
+    .lightbox-title { font-size: 1rem; line-height: 1.4; }
+    .lightbox-close, .lightbox-nav {
+      border: 1px solid rgba(70,55,40,.18);
+      border-radius: 999px;
+      background: #fffaf3;
+      color: var(--accent);
+      font: inherit;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .lightbox-close:focus-visible, .lightbox-nav:focus-visible {
+      outline: 2px solid #8b6b4a;
+      outline-offset: 3px;
+    }
+    .lightbox-close { width: 44px; padding: 0; font-size: 1.6rem; flex-shrink: 0; }
+    .lightbox-image {
+      width: 100%;
+      height: min(65vh, 650px);
+      height: min(65dvh, 650px);
+      display: block;
+      object-fit: contain;
+      background: #e9e2d7;
+    }
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      font-size: .9rem;
+    }
+    .lightbox-counter { color: var(--text-soft); }
+    @media (max-width: 980px) {
+      .nav { margin-bottom: 20px; }
+      .hero-text { padding: 18px; }
+      .hero-subpage { margin-bottom: 20px; }
+    }
+    @media (max-width: 480px) {
+      .gallery-lightbox { width: 96vw; max-width: 96vw; border-radius: 16px; }
+      .lightbox-header, .lightbox-footer { padding: 10px 12px; }
+      .lightbox-nav { padding: 0 12px; font-size: .8rem; }
+      .lightbox-image { height: min(60vh, 500px); height: min(60dvh, 500px); }
+    }
+
   </style>
 </head>
 
@@ -589,7 +667,6 @@
         <nav class="nav-links">
           <a href="index.html">Startseite</a>
           <a href="inspirationen.html" class="active-link">Inspirationen</a>
-          <a href="sonderanfertigungen.html">Sonderanfertigungen</a>
           <a href="materialien.html">Materialien</a>
           <a href="#kontakt" class="nav-btn">Kontakt</a>
         </nav>
@@ -607,13 +684,10 @@
           <div class="category-nav">
             <a href="#holz">Holz</a>
             <a href="#acryl">Acryl</a>
-            <a href="#weitere-materialien">Weitere Materialien</a>
             <a href="#simson">Simson</a>
           </div>
         </div>
 
-        <div class="hero-image">          
-        </div>
       </section>
 
       <section id="holz">
@@ -625,7 +699,9 @@
 
         <div class="gallery">
           <article class="gallery-card">
-            <img src="bilder/holz-1.jpg" alt="Beispiel Holzarbeit 1">
+            <button class="gallery-open" type="button" aria-label="Beispiel Holzarbeit 1 vergrößern">
+              <img src="bilder/holz-1.jpg" alt="Beispiel Holzarbeit 1">
+            </button>
             <div class="gallery-content">
               <h3>Anhänger</h3>
               <p>Perfekt für den Fahrzeug-Rückspiegel, als Weihnachtsbaumschmuck oder als kleines persönliches Deko-Highlight.</p>
@@ -633,7 +709,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/holz-2.jpg" alt="Beispiel Holzarbeit 2">
+            <button class="gallery-open" type="button" aria-label="Beispiel Holzarbeit 2 vergrößern">
+              <img src="bilder/holz-2.jpg" alt="Beispiel Holzarbeit 2">
+            </button>
             <div class="gallery-content">
               <h3>Magnete</h3>
               <p>Kleine Highlights mit persönlichem Charakter. Perfekt für Kühlschrank, Magnettafel oder als liebevolles Geschenk.</p>
@@ -641,7 +719,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/holz-3.jpg" alt="Beispiel Holzarbeit 3">
+            <button class="gallery-open" type="button" aria-label="Beispiel Holzarbeit 3 vergrößern">
+              <img src="bilder/holz-3.jpg" alt="Beispiel Holzarbeit 3">
+            </button>
             <div class="gallery-content">
               <h3>Individuelle Gravuren</h3>
               <p>Ob Name, Logo, Motiv oder Wunschtext: Jede Gravur wird mit viel Liebe zum Detail umgesetzt und macht dein Stück Holz zu einem besonderen Einzelstück.</p>
@@ -659,7 +739,9 @@
 
         <div class="gallery">
           <article class="gallery-card">
-            <img src="bilder/acryl-1.jpg" alt="Beispiel Acrylarbeit 1">
+            <button class="gallery-open" type="button" aria-label="Beispiel Acrylarbeit 1 vergrößern">
+              <img src="bilder/acryl-1.jpg" alt="Beispiel Acrylarbeit 1">
+            </button>
             <div class="gallery-content">
               <h3>Anhänger</h3>
               <p>Perfekt als Schlüsselanhänger, Geschenkidee, Dekoanhänger oder kleines persönliches Highlight.</p>
@@ -667,7 +749,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/acryl-2.jpg" alt="Beispiel Acrylarbeit 2">
+            <button class="gallery-open" type="button" aria-label="Beispiel Acrylarbeit 2 vergrößern">
+              <img src="bilder/acryl-2.jpg" alt="Beispiel Acrylarbeit 2">
+            </button>
             <div class="gallery-content">
               <h3>Schilder</h3>
               <p>Ob als Deko, Namensschild oder kleines Business-Highlight: Jedes Schild wird nach deinen Vorstellungen gefertigt und setzt dein Design stilvoll in Szene.</p>
@@ -675,7 +759,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/acryl-3.jpg" alt="Beispiel Acrylarbeit 3">
+            <button class="gallery-open" type="button" aria-label="Beispiel Acrylarbeit 3 vergrößern">
+              <img src="bilder/acryl-3.jpg" alt="Beispiel Acrylarbeit 3">
+            </button>
             <div class="gallery-content">
               <h3>Dekorative Acrylidee</h3>
               <p>Ideal für moderne Akzente und individuelle Gestaltungsideen.</p>
@@ -693,7 +779,9 @@
 
         <div class="gallery">
           <article class="gallery-card">
-            <img src="bilder/simson-1.jpg" alt="Beispiel Simson Motiv 1">
+            <button class="gallery-open" type="button" aria-label="Beispiel Simson Motiv 1 vergrößern">
+              <img src="bilder/simson-1.jpg" alt="Beispiel Simson Motiv 1">
+            </button>
             <div class="gallery-content">
               <h3>Simson-Motiv</h3>
               <p>Gravuren und Designs mit klarem Simson- und Szenebezug.</p>
@@ -701,7 +789,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/simson-2.jpg" alt="Beispiel Simson Motiv 2">
+            <button class="gallery-open" type="button" aria-label="Beispiel Simson Motiv 2 vergrößern">
+              <img src="bilder/simson-2.jpg" alt="Beispiel Simson Motiv 2">
+            </button>
             <div class="gallery-content">
               <h3>Personalisierte Anbauteile</h3>
               <p>Mit Gravur oder Ausschnitt wird z.B. jedes Sichtfenster zu einem besonderen Detail und macht deine Simson noch persönlicher.</p>
@@ -709,7 +799,9 @@
           </article>
 
           <article class="gallery-card">
-            <img src="bilder/simson-3.jpg" alt="Beispiel Simson Motiv 3">
+            <button class="gallery-open" type="button" aria-label="Beispiel Simson Motiv 3 vergrößern">
+              <img src="bilder/simson-3.jpg" alt="Beispiel Simson Motiv 3">
+            </button>
             <div class="gallery-content">
               <h3>Show-Kennzeichen</h3>
               <p>Individuelle Showkennzeichen – perfekt für Treffen, Fotoshootings, Ausstellungen oder als Deko für Garage und Werkstatt.</p>
@@ -717,15 +809,6 @@
           </article>
         </div>
       </section>
-
-      <section id="weitere-materialien">
-        <h2 class="section-title">Weitere Materialien</h2>
-        <p class="section-text">
-          Je nach Projekt kommen auch weitere Werkstoffe oder Materialkombinationen in Frage.
-          So lassen sich Wirkung, Haptik und Stil passend auf die Idee abstimmen.
-        </p>
-       
-      </section>     
 
       <section id="kontakt">
         <div class="contact-box">
@@ -795,5 +878,75 @@
     });
   }
 </script>
+
+  <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title">
+    <div class="lightbox-header">
+      <h2 class="lightbox-title" id="gallery-lightbox-title">Produktbild</h2>
+      <button type="button" class="lightbox-close" aria-label="Bildansicht schließen" autofocus>×</button>
+    </div>
+    <img class="lightbox-image" alt="">
+    <div class="lightbox-footer">
+      <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Bild">‹ Zurück</button>
+      <span class="lightbox-counter" aria-live="polite"></span>
+      <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Bild">Weiter ›</button>
+    </div>
+  </dialog>
+
+<script>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll(".gallery-open"));
+    const dialog = document.getElementById("gallery-lightbox");
+    if (!buttons.length || !dialog || typeof dialog.showModal !== "function") return;
+
+    const image = dialog.querySelector(".lightbox-image");
+    const title = dialog.querySelector(".lightbox-title");
+    const counter = dialog.querySelector(".lightbox-counter");
+    const close = dialog.querySelector(".lightbox-close");
+    let index = 0;
+    let opener = null;
+
+    function showImage(nextIndex) {
+      index = (nextIndex + buttons.length) % buttons.length;
+      const button = buttons[index];
+      const thumb = button.querySelector("img");
+      const heading = button.closest(".gallery-card").querySelector("h3");
+      image.src = thumb.currentSrc || thumb.src;
+      image.alt = thumb.alt;
+      title.textContent = heading.textContent.trim();
+      counter.textContent = (index + 1) + " / " + buttons.length;
+    }
+
+    buttons.forEach((button, i) => button.addEventListener("click", () => {
+      opener = button;
+      showImage(i);
+      dialog.showModal();
+      document.body.classList.add("lightbox-open");
+      close.focus();
+    }));
+
+    close.addEventListener("click", () => dialog.close());
+    dialog.querySelector(".lightbox-prev").addEventListener("click", () => showImage(index - 1));
+    dialog.querySelector(".lightbox-next").addEventListener("click", () => showImage(index + 1));
+
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showImage(index + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("lightbox-open");
+      image.removeAttribute("src");
+      if (opener) opener.focus({preventScroll: true});
+    });
+  })();
+</script>
+
 </body>
 </html>
