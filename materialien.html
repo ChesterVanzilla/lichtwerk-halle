@@ -590,6 +590,17 @@
         gap: 6px;
       }
     }
+  
+    /* Previously approved compact page introduction (no hero image or jump links). */
+    .nav { margin-bottom: 32px; }
+    .hero-subpage { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; margin-bottom: 24px; }
+    .hero-text { padding: 24px 28px; }
+    .page-intro { max-width: 900px; margin-bottom: 0; }
+    @media (max-width: 980px) {
+      .nav { margin-bottom: 20px; }
+      .hero-text { padding: 18px; }
+      .hero-subpage { margin-bottom: 20px; }
+    }
   </style>
 </head>
 
@@ -619,23 +630,12 @@
 
       <section class="hero-subpage">
         <div class="hero-text">
-          <span class="eyebrow">Materialien & Möglichkeiten</span>
           <h1 class="page-title">Materialien</h1>
           <p class="page-intro">
             Je nach Projekt passt nicht jedes Material gleich gut. Holz, Acryl und weitere
             Werkstoffe haben jeweils eine eigene Wirkung und eignen sich für unterschiedliche
             Anwendungen. Hier bekommst du einen Überblick über die Möglichkeiten bei LichtWerk.
           </p>
-
-          <div class="material-nav">
-            <a href="#holz">Holz</a>
-            <a href="#acryl">Acryl</a>
-            <a href="#weitere-materialien">Weitere Materialien</a>
-          </div>
-        </div>
-
-        <div class="hero-image">
-          
         </div>
       </section>
 
@@ -648,7 +648,7 @@
         </p>
 
         <div class="material-block">
-          <div class="material-image" style="background-image: linear-gradient(rgba(20,15,10,0.12), rgba(20,15,10,0.20)), url('bilder/material-holz.jpg');"></div>
+          <div class="material-image" role="img" aria-label="Beispielhafte Holzproben verschiedener Massivholzarten und Sperrholz" title="Beispielhafte Materialdarstellung" style="background-image: url('bilder/material-holz.webp');"></div>
 
           <div class="material-content">
             <h3>Eigenschaften von Holz</h3>
@@ -660,6 +660,7 @@
 
             <div class="material-list">
               
+              <div class="material-item"><strong>Holzmaterialien:</strong> Lasersperrholzplatten, Massivholzplatten und Holzfurnier</div>
               <div class="material-item"><strong>Gut geeignet für:</strong> Gravuren, Schilder, Anhänger</div>
               <div class="material-item"><strong>Besonders schön bei:</strong> persönlichen Motiven, Namen, Sprüchen und dekorativen Designs</div>
             </div>
@@ -675,7 +676,7 @@
         </p>
 
         <div class="material-block">
-          <div class="material-image" style="background-image: linear-gradient(rgba(20,15,10,0.12), rgba(20,15,10,0.20)), url('bilder/material-acryl.jpg');"></div>
+          <div class="material-image" role="img" aria-label="Beispielhafte Auswahl transparenter, farbiger, satinierter und verspiegelter Acrylglasplatten" title="Beispielhafte Materialdarstellung" style="background-image: url('bilder/material-acryl.webp');"></div>
 
           <div class="material-content">
             <h3>Acrylglas Ausführungen</h3>
@@ -705,7 +706,7 @@
         </p>
 
         <div class="material-block">
-          <div class="material-image" style="background-image: linear-gradient(rgba(20,15,10,0.12), rgba(20,15,10,0.20)), url('bilder/material-weitere.jpg');"></div>
+          <div class="material-image" role="img" aria-label="Beispielhafte Materialproben aus Glas, Leder und SnapPap" title="Beispielhafte Materialdarstellung" style="background-image: url('bilder/material-weitere.webp');"></div>
 
           <div class="material-content">
             <h3>Weitere Möglichkeiten</h3>
